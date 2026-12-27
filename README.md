@@ -4,7 +4,7 @@
 
 ## 할 수 있는 것
 
-- **신화 이야기 56장:** 우리 신화, 그리스 로마 신화, 북유럽 신화가 16장씩이고 이집트 신화가 8장이에요. 이야기마다 동물 친구들이 나오는 장면 셋을 넘겨 보고, '알아보기'에서 까닭을 읽고, 명화나 유물 사진이 있으면 그것도 봐요.
+- **신화 이야기 64장:** 우리 신화, 그리스 로마 신화, 북유럽 신화, 이집트 신화가 16장씩이에요. 이야기마다 동물 친구들이 나오는 장면 셋을 넘겨 보고, '알아보기'에서 까닭을 읽고, 명화나 유물 사진이 있으면 그것도 봐요.
 - **신화 놀이 10가지:** 닮은 신 찾기, 명화 속 누구일까?, 이야기 차례 맞추기, 명화 속 찾기, 이름 짝 맞추기, 누구의 물건일까?, 누구일까요?, 명화 조각 맞추기, 별 잇기, 어느 신화일까?
 - **주제 퀴즈:** 이야기를 읽고 주제마다 퀴즈를 풀어요.
 - **다시 풀기, 도감, 부모님 기록:** 신화 친구 16명과 배지를 모아요.
@@ -28,9 +28,9 @@
 
 ## 출처
 
-- 설명: 한국민족문화대백과사전, 한국학중앙연구원, 우리역사넷, 『삼국유사』, 제주대학교, 아폴로도로스, 오비디우스, 『호메로스 찬가』, 스노리 『에다』, 『옛 시 에다』, 메트로폴리탄 미술관, 덴마크 국립박물관, 미국이집트연구센터, 런던대학교(UCL), 오클랜드 박물관, 플루타르코스 등. 자세한 것은 앱의 '출처와 사용 조건'에 있어요
+- 설명: 한국민족문화대백과사전, 한국학중앙연구원, 우리역사넷, 『삼국유사』, 제주대학교, 아폴로도로스, 오비디우스, 『호메로스 찬가』, 스노리 『에다』, 『옛 시 에다』, 메트로폴리탄 미술관, 덴마크 국립박물관, 미국이집트연구센터, 런던대학교(UCL), 오클랜드 박물관, 플루타르코스, 애슈몰린 박물관, 하버드대학교 고대근동박물관 등. 자세한 것은 앱의 '출처와 사용 조건'에 있어요
 - 별의 자리와 밝기: d3-celestial(BSD 3-Clause)
-- 사진 36장(크기를 줄이고 잘랐어요). 한국관광공사 포토코리아 사진은 공공누리 제1유형이고, 나머지는 아래와 같아요
+- 사진 41장(크기를 줄이고 잘랐어요). 한국관광공사 포토코리아 사진은 공공누리 제1유형이고, 나머지는 아래와 같아요
 <!-- 사진 목록 -->
   - 일월오봉도: [원본](https://commons.wikimedia.org/wiki/File:Irworobongdo.jpg), 조선 궁궐의 병풍, 퍼블릭 도메인
   - 천마도: [원본](https://commons.wikimedia.org/wiki/File:Korea-Silla-Cheonmado-02.jpg), 국립경주박물관, 경주 천마총, 퍼블릭 도메인
@@ -67,5 +67,10 @@
   - 웨자트 눈: [원본](https://commons.wikimedia.org/wiki/File:Wedjat_eye_Amulet_MET_DP164714.jpg), 메트로폴리탄 미술관, CC0
   - 손을 잡고 안내하는 아누비스: [원본](https://commons.wikimedia.org/wiki/File:The_judgement_of_the_dead_in_the_presence_of_Osiris.jpg), 후네페르의 두루마리, 영국박물관, 퍼블릭 도메인
   - 깃털과 마음을 재는 저울: [원본](https://commons.wikimedia.org/wiki/File:The_judgement_of_the_dead_in_the_presence_of_Osiris.jpg), 후네페르의 두루마리, 영국박물관, 퍼블릭 도메인
+  - 베스 얼굴: [원본](https://commons.wikimedia.org/wiki/File:Bes_Amulet_MET_DP112571.jpg), 메트로폴리탄 미술관, CC0
+  - 파란 악어 조각: [원본](https://commons.wikimedia.org/wiki/File:Crocodile_amulet_MET_DT1009.jpg), 메트로폴리탄 미술관, CC0
+  - 시스트럼: [원본](https://commons.wikimedia.org/wiki/File:Arc_Sistrum_MET_DP311619.jpg), 메트로폴리탄 미술관, CC0
+  - 파란 쇠똥구리: [원본](https://commons.wikimedia.org/wiki/File:Heart_Scarab_MET_LC-26_3_278_EGDP031671.jpg), 메트로폴리탄 미술관, CC0
+  - 모래에 묻힌 스핑크스: [원본](https://commons.wikimedia.org/wiki/File:The_Great_Sphinx%2C_Pyramids_of_Gizeh-1839%29_by_David_Roberts%2C_RA.jpg), 데이비드 로버츠, 1839년, 퍼블릭 도메인
 <!-- 끝 -->
 - 그림: Noto Emoji(Apache 2.0). 장면과 물건 그림 일부와 신화 친구는 이 앱을 위해 새로 그렸어요

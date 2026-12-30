@@ -756,6 +756,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 .kq p{margin:0;font-size:max(17px,calc(20*var(--px)));line-height:1.65;font-weight:500;word-break:keep-all;color:#3B2A1E}.kq .lb{display:block;margin:calc(8*var(--px)) 0 calc(12*var(--px)) auto;font-size:max(15px,calc(17*var(--px)));font-weight:800;background:#F3EBDD;border-radius:99px;padding:0 18px;min-height:44px;color:#5B4636}.kq dl{margin:0 0 calc(14*var(--px));display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:max(16px,calc(19*var(--px)));line-height:1.5}.kq dt{font-weight:800;color:#2A6A5C}.kq dd{margin:0;word-break:keep-all}.kq .thk{background:#DDF0EB;border-color:#B9DDD3;padding-top:calc(12*var(--px))}
 
 .mcard .stage .pic:not([src*=제우스_머리],[src*=위그드라실],[src*=시스트럼],[src*=베스_얼굴]){object-position:50% 8%}
+/*fx>*/header .ori:not(#x#y#z){overflow:visible!important}header .ori:not(#x#y#z)::before{content:"";position:absolute;inset:-4px -5px;z-index:0}header .ori:not(#x#y#z){position:relative!important}html body header .avtag.avtag{font-size:max(12px,calc(12*var(--px,1px)))}.how li,.how dt,.how dd{font-size:max(14px,.95em)}/*<fx*/
 </style>
 </head>
 <body>
@@ -763,7 +764,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.29.20.10';
+const VERSION = 'v26.12.30.16.42';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;

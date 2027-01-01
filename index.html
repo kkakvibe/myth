@@ -776,7 +776,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v27.01.01.14.06';
+const VERSION = 'v27.01.01.14.13';
 // 씨앗이 같으면 같은 차례
 function seeded(seed) {
   let h = 1779033703 ^ String(seed).length;
@@ -1771,18 +1771,55 @@ const FIELDS = [
 ];
 const ERAS = FIELDS.map(f => f.n), fieldOf = st => FIELDS.findIndex(f => f.st.includes(st)), eraOf = id => fieldOf(WD[id].st);
 const TPIC = [null, '설문대할망', '박혁거세', '바리공주', '견우와 직녀', '아테나와 올리브', '오디세우스', '트로이 목마', '페가수스', '위그드라실', '토르', '이둔의 사과', '슬레이프니르', '라의 배', '이시스와 호루스', '하토르', '스핑크스의 꿈'];
-const GAMES = ['twin', 'art', 'seq', 'find', 'pair', 'thing', 'who', 'pcs', 'star', 'land'];
+const GAMES = ['twin', 'art', 'seq', 'find', 'pair', 'thing', 'who', 'pcs', 'star', 'land', 'tq'];
 const Q_ = 'M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 18h.1';
-const G_ICON = { clue: Q_, twin: 'M8 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M16 4a4 4 0 1 1 0 8M2 21q0-7 6-7t6 7M17 14q5 1 5 7', art: 'M4 4h16v13H4zM4 14l5-5 4 4 2-2 5 4M9 21h6M12 17v4', seq: 'M3 6h5v12H3zM10 6h5v12h-5zM17 6h4v12h-4', find: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l6 6', pair: 'M9 7H6a5 5 0 0 0 0 10h3M15 7h3a5 5 0 0 1 0 10h-3M8 12h8', thing: 'M13 2L5 13h6l-1 9 8-12h-6z', who: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21q1-7 8-7t8 7', pcs: 'M4 4h7v3a2 2 0 1 1 0 4v3H4zM11 14v6h9v-9h-3a2 2 0 1 0-4 0', star: 'M12 3l2.600 6 6.400.6-4.900 4.200 1.500 6.200L12 16.700 6.400 20l1.500-6.200L3 9.600 9.400 9z', land: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3q-6 9 0 18M12 3q6 9 0 18',
+const G_ICON = { clue: Q_, tq: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14', twin: 'M8 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M16 4a4 4 0 1 1 0 8M2 21q0-7 6-7t6 7M17 14q5 1 5 7', art: 'M4 4h16v13H4zM4 14l5-5 4 4 2-2 5 4M9 21h6M12 17v4', seq: 'M3 6h5v12H3zM10 6h5v12h-5zM17 6h4v12h-4', find: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l6 6', pair: 'M9 7H6a5 5 0 0 0 0 10h3M15 7h3a5 5 0 0 1 0 10h-3M8 12h8', thing: 'M13 2L5 13h6l-1 9 8-12h-6z', who: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21q1-7 8-7t8 7', pcs: 'M4 4h7v3a2 2 0 1 1 0 4v3H4zM11 14v6h9v-9h-3a2 2 0 1 0-4 0', star: 'M12 3l2.600 6 6.400.6-4.900 4.200 1.500 6.200L12 16.700 6.400 20l1.500-6.200L3 9.600 9.400 9z', land: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3q-6 9 0 18M12 3q6 9 0 18',
   re: 'M5 12a7 7 0 1 1 2 5M5 19v-4h4', hear: 'M4 9h4l5-4v14l-5-4H4zM16 9q3 3 0 6M18.500 6.500q5.500 5.500 0 11' };
-const GNAME = { twin: '닮은 신 찾기', art: '명화 속 누구일까?', seq: '이야기 차례 맞추기', find: '명화 속 찾기', pair: '이름 짝 맞추기', thing: '누구의 물건일까?', who: '누구일까요?', pcs: '명화 조각 맞추기', star: '별 잇기', land: '어느 신화일까?', clue: '이야기 퀴즈', re: '다시 풀기' };
-const GDESC = { twin: '나라마다 비슷한 이야기', art: '그림을 보고 맞혀요', seq: '먼저 일어난 일부터', find: '그림을 자세히 봐요', pair: '그리스 이름과 로마 이름', thing: '망치와 번개의 주인', who: '힌트로 맞혀요', pcs: '조각을 제자리에', star: '별자리에 불을 켜요', land: '이야기와 고장 잇기' };
+const GNAME = { twin: '닮은 신 찾기', art: '명화 속 누구일까?', seq: '이야기 차례 맞추기', find: '명화 속 찾기', pair: '이름 짝 맞추기', thing: '누구의 물건일까?', who: '누구일까요?', pcs: '명화 조각 맞추기', star: '별 잇기', land: '어느 신화일까?', tq: '동화 퀴즈', clue: '이야기 퀴즈', re: '다시 풀기' };
+const GDESC = { twin: '나라마다 비슷한 이야기', art: '그림을 보고 맞혀요', seq: '먼저 일어난 일부터', find: '그림을 자세히 봐요', pair: '그리스 이름과 로마 이름', thing: '망치와 번개의 주인', who: '힌트로 맞혀요', pcs: '조각을 제자리에', star: '별자리에 불을 켜요', land: '이야기와 고장 잇기', tq: '동화를 읽고 맞혀요' };
 // 놀이 자료의 줄 번호가 기록 번호예요. 새 문제는 맨 뒤에 더해요
 const ln_ = s => s.split('\n').map(l => l.split('|')), hs_ = l => Object.fromEntries(l.map(x => x.split('::')));
 const PICK = Object.fromEntries(Object.entries({ thing: THING_, who: WHO_ }).map(([g, s]) => [g, ln_(s).map(([id, sc, ask, a, b, c, t]) => { const h = hs_([b, c]); return { id, sc, ask, a, o: [a, ...Object.keys(h)], h, t }; })]));
 PICK.twin = ln_(TWIN_).map(([id, ask, a, b, c, t]) => { const h = hs_([b, c]); return { id, ask, a, o: [a, ...Object.keys(h)], h, t }; });
 PICK.art = ln_(ART_).map(([id, ph, ask, a, b, c, t]) => { const h = hs_([b, c]); return { id, ph, ask, a, o: [a, ...Object.keys(h)], h, t }; });
 PICK.land = ln_(LAND_).map(([id, t]) => { const a = ERAS[eraOf(id)]; return { id, ask: `‘${id}’${josa(id, '은')} 어느 신화에 나올까요?`, a, o: ERAS, h: Object.fromEntries(ERAS.map(e => [e, t])), t: `${t}. ${a}예요.` }; });
+const TQ_ = `견우와 직녀|5|베틀에 먼지가 앉고 밭에 풀이 자란 까닭은 무엇일까요?|할 일을 자꾸 미루어서|소가 달아나 버려서::소는 심심해서 돌아다녔어요. 그 전에 무슨 일이 있었을까요?|비가 너무 많이 와서::비 때문이 아니에요. 둘이 날마다 한 말을 떠올려 봐요|날마다 내일로 미루다 보니 일이 쌓이고 말았어요.
+견우와 직녀|7|하늘 임금은 둘이 며칠에 만나도록 했을까요?|칠월 칠일|정월 초하루::정월 초하루는 설날이에요|팔월 보름::팔월 보름은 추석이에요|음력 칠월 칠일을 칠석이라고 해요.
+견우와 직녀|9|은하수를 건너지 못하는 둘을 도운 것은 누구일까요?|까마귀와 까치|고래와 거북::물이 아니라 하늘을 나는 친구들이에요|토끼와 다람쥐::날개가 있는 친구들을 찾아봐요|머리와 머리를 이어 긴 다리를 놓았어요. 그 다리를 오작교라고 해요.
+바리공주|3|궁궐 밖으로 보내진 아기를 누가 키웠을까요?|숲속의 할아버지와 할머니|저승의 무장승::무장승은 나중에 약수 앞에서 만나요|궁궐의 여섯 언니::언니들은 궁궐에 남아 있었어요|마음씨 좋은 할아버지와 할머니가 바리를 꼭 안아 주었어요.
+바리공주|6|약수를 구하러 누가 가겠느냐고 묻자 여섯 딸은 어떻게 했을까요?|모두 고개를 저었어요|서로 가겠다고 했어요::무서워서 못 간다고 한 딸도 있었어요|벌써 길을 떠났어요::여섯 딸은 길을 모른다고 했어요|그때서야 임금은 멀리 보낸 막내 바리를 떠올렸어요.
+바리공주|12|바리는 나라의 절반 대신 무엇을 하고 싶다고 했을까요?|길 잃은 이들을 돕는 일|약수를 내다 파는 일::바리는 상이나 돈을 바라지 않았어요|새 궁궐을 짓는 일::바리가 잘 아는 저승 길을 떠올려 봐요|바리는 떠나는 영혼들의 길을 밝혀 주는 신이 되었어요.
+오늘이|2|아이의 이름은 왜 ‘오늘이’가 되었을까요?|오늘 만났기 때문에|오늘 태어났기 때문에::언제 태어났는지는 아이도 몰랐어요|오늘 길을 떠나기 때문에::길을 떠난 것은 이름이 생긴 뒤예요|이름도 생일도 모르는 아이에게 마을 사람들이 지어 주었어요.
+오늘이|8|하늘나라 시녀들은 왜 울고 있었을까요?|바가지에 구멍이 나서|우물이 말라 버려서::우물에는 물이 있었어요. 물을 풀 때 쓰는 것을 봐요|옷이 물에 젖어서::물을 풀 수가 없어서 울었어요|오늘이가 풀을 뭉쳐 막고 송진을 발라 고쳐 주었어요.
+오늘이|12|큰 뱀은 어떻게 해서 용이 되었을까요?|구슬을 나누어 주어서|구슬을 더 모아서::뱀은 구슬이 셋이나 있었지만 용이 되지 못했어요|바다를 헤엄쳐 건너서::바다는 그 전에도 건넜어요|혼자 꼭 쥐고 있던 구슬 가운데 두 개를 오늘이에게 주었어요.
+페르세포네|3|데메테르는 두 손에 무엇을 들고 딸을 찾아다녔을까요?|횃불|석류::석류는 땅속 나라에서 나와요|꽃다발::꽃은 딸이 따고 있었어요|횃불을 들고 아흐레 밤낮을 찾아다녔어요.
+페르세포네|5|데메테르가 슬퍼하자 세상은 어떻게 되었을까요?|곡식이 자라지 않았어요|꽃이 더 많이 피었어요::데메테르는 곡식의 신이에요. 그림 속 나무를 봐요|바닷물이 모두 말랐어요::바다가 아니라 밭에서 일이 생겼어요|밀이 시들고 싹이 나지 않아 사람들이 배가 고팠어요.
+페르세포네|10|페르세포네가 땅속 나라로 돌아가야 하는 까닭은 무엇일까요?|석류 씨앗을 먹어서|보석을 가져와서::페르세포네는 보석을 보고 고개를 저었어요|길을 잃어버려서::헤르메스가 길을 안내해 주었어요|땅속 나라의 음식을 먹으면 그곳으로 돌아가야 했어요.
+테세우스와 미궁|4|이기고 돌아오면 배에 어떤 돛을 달기로 했을까요?|하얀 돛|검은 돛::검은 돛은 떠날 때 달려 있던 돛이에요|빨간 돛::아버지가 건넨 돛의 색을 떠올려 봐요|멀리서도 기쁜 소식을 알아볼 수 있게 흰 돛을 달기로 했어요.
+테세우스와 미궁|6|미궁에서 나오는 방법을 알려 준 사람은 누구일까요?|미궁을 만든 다이달로스|크레타의 미노스 왕::왕은 아무도 나올 수 없다고 했어요|괴물 미노타우로스::미노타우로스는 미궁 안에 살아요|실을 풀면서 들어갔다가 그 실을 따라 나오라고 했어요.
+테세우스와 미궁|7|테세우스는 실 끝을 어디에 묶었을까요?|미궁의 문|괴물의 뿔::괴물을 만나기 전에 묶었어요|배의 돛대::배가 아니라 미궁 앞에서 묶었어요|문에 묶어 두었기 때문에 실을 따라 문까지 돌아올 수 있었어요.
+오디세우스|3|선원들은 왜 자루를 열었을까요?|보물이 든 줄 알고|바람이 필요해서::바람이 든 줄 몰랐어요|배가 몹시 고파서::먹을 것이 아니라 반짝이는 것을 바랐어요|자루에는 거친 바람이 들어 있었어요. 배는 다시 먼바다로 밀려갔지요.
+오디세우스|5|선원들은 세이렌의 노래를 듣지 않으려고 무엇으로 귀를 막았을까요?|밀랍|조개껍데기::벌집을 만드는 말랑한 것이에요|나뭇잎::귀에 꼭 맞게 눌러 넣을 수 있는 것이에요|오디세우스는 귀를 막지 않고 돛대에 몸을 묶었어요.
+오디세우스|12|페넬로페는 무엇으로 진짜 오디세우스인지 알아보았을까요?|침대의 비밀|옷의 색깔::오디세우스는 낡은 옷을 입고 있었어요|목소리의 크기::둘만 아는 물건을 떠올려 봐요|살아 있는 올리브나무로 만든 침대라서 옮길 수 없다는 것을 알고 있었어요.
+신부로 꾸민 토르|5|토르를 신부로 꾸미자고 말한 신은 누구일까요?|헤임달|프레이야::프레이야는 거인에게 가지 않겠다고 했어요|토르::토르는 그 말을 듣고 얼굴이 빨개졌어요|신들이 모두 모인 자리에서 헤임달이 꾀를 냈어요.
+신부로 꾸민 토르|9|거인 트림이 잔치에서 깜짝 놀란 까닭은 무엇일까요?|신부가 아주 많이 먹어서|신부가 춤을 잘 추어서::잔칫상을 봐요. 음식이 어떻게 되었나요?|신부가 잠들어 버려서::신부는 깨어 있었어요. 배가 고팠지요|토르가 음식을 혼자 다 먹자 로키가 얼른 둘러댔어요.
+신부로 꾸민 토르|11|토르는 언제 망치를 되찾았을까요?|신부의 무릎에 올려놓을 때|땅속을 깊이 파낼 때::토르가 파낸 것이 아니라 거인들이 들고 왔어요|거인이 잠들었을 때::결혼식을 하려고 할 때였어요|트림이 결혼식을 하려고 망치를 가져오게 했어요.
+이둔의 사과|4|로키를 매달고 날아간 독수리는 사실 누구였을까요?|거인 티아지|신들의 왕 오딘::오딘은 로키와 함께 길을 가고 있었어요|여신 프레이야::프레이야는 깃털 옷을 빌려주었어요|티아지는 이둔과 사과를 데려오면 놓아주겠다고 했어요.
+이둔의 사과|7|이둔의 사과가 없어지자 신들은 어떻게 되었을까요?|머리가 하얗게 세었어요|몸이 아주 작아졌어요::나이가 많이 들면 어떻게 될까요?|하늘을 날게 되었어요::허리가 꼬부라지고 지팡이를 짚었어요|힘센 토르도 지팡이를 짚어야 했어요.
+이둔의 사과|9|로키는 이둔을 무엇으로 바꾸어 데려왔을까요?|작은 나무 열매|하얀 깃털::깃털 옷은 로키가 입었어요|빨간 사과::사과가 아니라 단단한 껍데기가 있어요|매로 변한 로키가 열매를 발톱에 꼭 쥐고 날아왔어요.
+난쟁이의 보물|1|로키가 시프에게 한 장난은 무엇일까요?|머리카락을 잘랐어요|망치를 숨겼어요::그림 속 로키가 든 것을 봐요|사과를 바꾸었어요::시프가 아끼던 황금빛을 떠올려 봐요|그 장난 때문에 난쟁이들을 찾아가게 되었어요.
+난쟁이의 보물|8|풀무질하는 브로크를 문 파리는 누구였을까요?|로키|토르::토르는 땅속 나라에 오지 않았어요|신드리::신드리는 불 속에 재료를 넣고 있었어요|내기에 지기 싫은 로키가 파리로 변해서 방해했어요.
+난쟁이의 보물|9|토르의 망치는 왜 손잡이가 짧을까요?|풀무질이 잠깐 멈춰서|쇠가 모자라서::재료는 넉넉했어요. 파리가 눈꺼풀을 물었을 때를 떠올려 봐요|토르의 손이 작아서::만들다가 생긴 일이에요|그래도 신들은 이 망치를 으뜸 보물로 뽑았어요.
+이시스와 호루스|2|이시스가 길을 떠날 때 누가 지켜 주었을까요?|전갈 일곱 마리|악어 세 마리::꼬리 끝에 침이 있는 친구들이에요|사자 두 마리::작지만 무서운 독이 있어요|전갈들이 앞과 옆과 뒤에서 이시스를 지켰어요.
+이시스와 호루스|5|이시스는 아기 호루스를 어디에 숨겼을까요?|나일강 끝의 갈대숲|사막의 피라미드 안::물가에 있는 곳이에요. 그림을 봐요|해가 타는 배 안::해의 배는 나중에 하늘에서 멈추어 서요|키 큰 물풀이 빽빽해서 아무도 찾을 수 없었어요.
+이시스와 호루스|10|호루스의 배가 가라앉지 않은 까닭은 무엇일까요?|나무로 만들어서|더 큰 바위로 만들어서::바위로 만든 배는 세트의 배예요|노를 더 많이 달아서::배를 무엇으로 만들었는지 떠올려 봐요|나무 배에 하얀 석고를 발라 돌처럼 꾸몄어요.
+스핑크스의 꿈|4|왕자가 만난 스핑크스는 어떤 모습이었을까요?|목까지 모래에 묻혀 있었어요|물속에 잠겨 있었어요::사막에서 만났어요|날개를 펴고 있었어요::날개가 있는 것은 그리스의 스핑크스예요|사막의 바람이 모래를 실어 와 몸을 덮고 있었어요.
+스핑크스의 꿈|7|스핑크스는 왕자에게 무엇을 부탁했을까요?|모래를 치워 달라고|물을 가져다 달라고::몸을 덮은 것 때문에 답답했어요|집을 지어 달라고::새로 짓는 일이 아니에요|부탁을 들어주면 왕관을 주겠다고 했어요.
+스핑크스의 꿈|12|왕이 된 투트모세는 이 이야기를 어디에 새겼을까요?|커다란 돌|황금 왕관::왕관보다 훨씬 커요. 스핑크스의 앞발 사이를 봐요|나무 배::사막에 오래오래 서 있을 수 있는 것이에요|그 돌은 지금도 스핑크스의 두 앞발 사이에 서 있어요.
+큰 뱀의 섬|7|큰 뱀은 뱃사람을 어떻게 집으로 데려갔을까요?|입으로 살짝 물어서|꼬리로 세게 던져서::뱃사람은 조금도 아프지 않았어요|배에 태워 밀어서::배는 부서지고 없었어요|조금도 다치지 않게 살며시 데려갔어요.
+큰 뱀의 섬|8|뱀은 고향의 배가 언제 올 거라고 했을까요?|넉 달 뒤|사흘 뒤::사흘은 뱃사람이 처음에 혼자 지낸 날이에요|일곱 해 뒤::그렇게 오래 걸리지는 않아요|뱀의 말대로 넉 달이 지나자 배가 나타났어요.
+큰 뱀의 섬|9|뱀이 뱃사람에게 바란 것은 무엇일까요?|이야기를 좋게 전하는 것|보물을 많이 보내는 것::섬에는 좋은 것이 이미 가득했어요|섬에 남아 함께 사는 것::뱀은 뱃사람이 집에 돌아가기를 바랐어요|뱃사람은 약속대로 왕에게 금빛 뱀 이야기를 들려주었어요.`;
+PICK.tq = ln_(TQ_).map(([id, sn, ask, a, b, c, t]) => { const h = hs_([b, c]); return { id, sn: sn - 1, ask, a, o: [a, ...Object.keys(h)], h, t }; });
 const PCS = PCS_.split(',').map(id => ({ id }));
 const PAIR = ln_(PAIR_).map(([id, ti, l, t]) => ({ id, ti, l: l.split(',').map(x => x.split('=')), t }));
 const SEQ = ln_(SEQ_).map(([id, l]) => ({ id, s: l.split(',').map((n, i) => [i, n]), t: WD[id].c[0] }));
@@ -1931,7 +1968,7 @@ function sayId(id) { if (!G.sound) { toast('소리가 꺼져 있어요. 부모�
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const uniq = a => [...new Set(a)];
 const lvl = id => P.wd[id] || 0;
-const MODE = { twin: 'pick', art: 'pick', thing: 'pick', who: 'pick', land: 'pick', seq: 'order', pcs: 'pcs', pair: 'pair', star: 'star', find: 'find', clue: 'clue' };
+const MODE = { twin: 'pick', art: 'pick', thing: 'pick', who: 'pick', land: 'pick', tq: 'pick', seq: 'order', pcs: 'pcs', pair: 'pair', star: 'star', find: 'find', clue: 'clue' };
 const ROWS = { ...PICK, seq: SEQ, pcs: PCS, pair: PAIR, star: STARS, find: PAINT };
 const NQ = { pick: 5, order: 3, pcs: 3, pair: 2, star: 2, find: 2 };
 let JUST = []; // 바로 앞 판의 문제. '한 판 더'에 같은 문제가 또 나오지 않게 뒤로 미뤄요
@@ -1939,7 +1976,7 @@ function chooseIds(ids, n) {
   return ids.map((id, i) => [id, (id in P.wd ? lvl(id) : .7 + 2.6 * i / ids.length) + Math.random() * .9 + (JUST.some(q => q.id === id) ? 9 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]);
 }
 // 덜 나온 문제부터
-function chooseRows(g) { const s = P.sn[g] || {}; return ROWS[g].map((_, i) => [i, (s[i] || 0) * 2 + Math.random() + (JUST.some(q => q.g === g && q.r === i) ? 9 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, NQ[MODE[g]]).map(x => x[0]); }
+function chooseRows(g) { const s = P.sn[g] || {}; return ROWS[g].map((v, i) => [i, (s[i] || 0) * 2 + (g === 'tq' && !taleOf(P, v.id).end ? 2.5 : 0) + Math.random() + (JUST.some(q => q.g === g && q.r === i) ? 9 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, NQ[MODE[g]]).map(x => x[0]); }
 function newQ(g, r, i = 0, alt) {
   if (g === 'clue') { const id = r, w = WD[id]; return { g, m: 'clue', id, r: -1, miss: 0, out: [], done: false, ans: id, txt: w.q[(P.lv === 1 ? 0 : P.lv === 3 ? 1 : i % 2) ^ !!alt], opts: mix([id, ...[...mix(STAGES[w.st].ids.filter(x => x !== id)), ...mix(FIELDS[fieldOf(w.st)].st.filter(s => s !== w.st).flatMap(s => STAGES[s].ids))].slice(0, 3)]) }; }
   const v = ROWS[g][r], q = { g, m: MODE[g], id: v.id, r, v, miss: 0, out: [], done: false, f: Math.floor(Math.random() * 13) };
@@ -1955,7 +1992,7 @@ let GR = null; // 하고 있는 판 { st 주제(다시 풀기는 0), k 놀이, q
 function startRound(st, k, x) {
   let qs, more = {};
   if (k === 're') { qs = P.retry.filter(okRetry).slice(0, 5).map((x, i) => newQ(x.g, x.g === 'clue' ? x.id : x.r, i)); if (!qs.length) { toast('다시 풀 문제가 없어요. 틀린 문제가 여기에 모여요!'); return; } st = 0; }
-  else if (k === 'quiz') { st = more.rg = x; const n = STAGES[x].ids.length, ids = chooseIds(STAGES[x].ids, 5); qs = (n < 4 ? [...ids, ...ids] : ids).map((id, i) => { const two = n < 4 && i >= n, l = Object.keys(PICK).flatMap(g => PICK[g].map((v, r) => [g, r, v.id])).filter(v => v[2] === id); return (n < 4 ? two : i % 2) && l.length ? newQ(...mix(l)[0].slice(0, 2)) : newQ('clue', id, two ? i + 1 : i, two && P.lv !== 2); }); }
+  else if (k === 'quiz') { st = more.rg = x; const n = STAGES[x].ids.length, ids = chooseIds(STAGES[x].ids, 5); qs = (n < 4 ? [...ids, ...ids] : ids).map((id, i) => { const two = n < 4 && i >= n, l = Object.keys(PICK).filter(g => g !== 'tq' || taleOf(P, id).end).flatMap(g => PICK[g].map((v, r) => [g, r, v.id])).filter(v => v[2] === id); return (n < 4 ? two : i % 2) && l.length ? newQ(...mix(l)[0].slice(0, 2)) : newQ('clue', id, two ? i + 1 : i, two && P.lv !== 2); }); }
   else { let l = chooseRows(k); if (x !== undefined) l = [+x, ...l.filter(r => r !== +x)].slice(0, l.length); qs = l.map((r, i) => newQ(k, r, i)); }
   GR = { st, k, qs, i: 0, at: Date.now(), ...more }; JUST = qs; hush(); go('game'); saveP(); askQ();
 }
@@ -1981,8 +2018,8 @@ function gBody(q) {
   const v = q.v, w = WD[q.id], c = skyC(w.st), stage = (h, x = '') => `<div class="stage ${c} ${x}">${h}</div>`;
   if (q.m === 'clue') return `${q.done ? stage(art(q.id)) : stage(`<i>?</i><b>${esc(q.txt)}</b>`, 'cl')}<div class="rgt">${askB('무엇일까요?')}<div class="op pcs">${q.opts.map((o, i) => `<button class="${q.out.includes(i) ? 'out' : q.done && o === q.ans ? 'ok' : ''}" data-act="g-opt" data-i="${i}" ${q.done || q.out.includes(i) ? 'disabled' : ''}>${thumb(o)}<b>${esc(o)}</b></button>`).join('')}</div>${q.done ? afterB(q, esc(q.id), w.c[P.lv - 1]) : ''}</div>`;
   if (q.m === 'pcs') return pcsBody(q, stage); if (q.m === 'order') return seqBody(q, stage); if (q.m === 'pair') return pairBody(q, stage); if (q.m === 'star') return starBody(q, stage); if (q.m === 'find') return findBody(q, stage);
-  const who = q.g === 'who', st = who ? stage(`<ol class="hnb">${v.ask.split('/').map((s, i) => `<li><i>${i + 1}</i><b>${esc(s)}</b></li>`).join('')}</ol>${pic(v.sc, 'hnp')}`, 'hns') : q.g === 'art' ? stage(`<div class="afr"><img src="photo/${v.ph.replace(/ /g, '_')}.webp" alt=""></div>`, 'thg') : q.g === 'thing' ? stage(q.done ? art(q.id) : pic(v.sc), 'thg') : stage(scene(q.id, q.g === 'land' ? 1 : 2, 'ph'));
-  return `${st}<div class="rgt">${askB(who ? q.done ? `${esc(q.ans)}${josa(q.ans, '이에요')}!` : '힌트를 읽고 맞혀요. <u>누구</u>일까요?' : esc(v.ask))}${opsB(q)}${hintB(q)}${q.done ? afterB(q, '', v.t) : ''}</div>`;
+  const who = q.g === 'who', st = who ? stage(`<ol class="hnb">${v.ask.split('/').map((s, i) => `<li><i>${i + 1}</i><b>${esc(s)}</b></li>`).join('')}</ol>${pic(v.sc, 'hnp')}`, 'hns') : q.g === 'art' ? stage(`<div class="afr"><img src="photo/${v.ph.replace(/ /g, '_')}.webp" alt=""></div>`, 'thg') : q.g === 'thing' ? stage(q.done ? art(q.id) : pic(v.sc), 'thg') : q.g === 'tq' ? stage(`<svg class="scn ph" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scIn(TALE[q.id][v.sn][0], kOf(q.id))}</svg>`) : stage(scene(q.id, q.g === 'land' ? 1 : 2, 'ph'));
+  return `${st}<div class="rgt">${askB(who ? q.done ? `${esc(q.ans)}${josa(q.ans, '이에요')}!` : '힌트를 읽고 맞혀요. <u>누구</u>일까요?' : (q.g === 'tq' ? `<small class="tis">${esc(q.id)}</small>` : '') + esc(v.ask))}${opsB(q)}${hintB(q)}${q.done ? afterB(q, '', v.t) : ''}</div>`;
 }
 /* --- 명화 조각 맞추기: 금이 간 모양은 늘 같아요. 단계마다 4, 6, 9조각 --- */
 const CUTS = [[2, 2], [3, 2], [3, 3]].map(([C, R]) => {
